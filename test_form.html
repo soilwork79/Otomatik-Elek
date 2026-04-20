@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalibrasyon Sertifika Test Sayfası</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --panel: #ffffff;
+  --line: #dce3eb;
+  --text: #23303f;
+  --muted: #6f7c8a;
+  --brand: #0b7fab;
+  --brand-dark: #075c7c;
+  --accent: #32a852;
+  --danger: #d64545;
+  --shadow: 0 18px 55px rgba(15, 23, 42, 0.15);
+  --compact-scale: 0.86;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #f8fbfc 0%, #edf5f7 100%);
+  border-right: 1px solid var(--line);
+  padding: 18px 14px;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.user-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.user-box strong,
+.user-box div {
+  display: block;
+}
+
+.user-box div {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.menu-title {
+  margin: 20px 0 10px;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.menu-link {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.menu-link.active {
+  background: #dff1f7;
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+.main {
+  padding: 18px 20px 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.title-wrap h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.title-wrap p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.search {
+  width: min(380px, 100%);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn.primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  box-shadow: 0 12px 28px rgba(11, 127, 171, 0.24);
+}
+
+.btn.secondary {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+}
+
+.card-head {
+  padding: 12px 16px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 6px 9px;
+  background: #fff5e4;
+  color: #8b6300;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f0b429;
+}
+
+.table-wrap {
+  padding: 0 16px 14px;
+}
+
+.list-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.list-table th,
+.list-table td {
+  padding: 9px 8px;
+  border-top: 1px solid #edf2f6;
+  text-align: left;
+}
+
+.list-table th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.test-note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #edf7ff;
+  color: #315c82;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  display: none;
+}
+
+.backdrop.show {
+  display: block;
+}
+
+.modal {
+  position: fixed;
+  inset: 12px;
+  width: min(1380px, calc(100vw - 24px));
+  margin: auto;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  display: none;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  color: #7b8794;
+}
+
+.modal-body {
+  padding: 14px 16px 16px;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4b5563;
+  text-transform: uppercase;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.k-form-field {
+  display: block;
+  width: 100%;
+}
+
+.k-form-field > span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hover-link-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-link {
+  display: inline-block;
+  color: #143a7b;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: default;
+}
+
+.hover-link:hover + .hover-card,
+.hover-card:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.hover-card {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 20;
+  width: 500px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #c7d5ee;
+  background: #f7fbff;
+  box-shadow: 0 18px 40px rgba(17, 37, 74, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+
+.hover-card p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #31445e;
+}
+
+.hover-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.hover-card th,
+.hover-card td {
+  padding: 6px 7px;
+  border: 1px solid #d7e2f3;
+}
+
+.hover-card th {
+  background: #d8e4f7;
+  color: #1f3155;
+  text-align: left;
+}
+
+.hover-card td {
+  background: #eef4fd;
+  color: #243349;
+}
+
+.hover-card tbody tr.certfill-measurement-match td {
+  background: #dff4e4;
+  color: #0e5c2e;
+  font-weight: 700;
+  border-color: #8fce9b;
+}
+
+.k-textbox,
+.k-input,
+textarea {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 1px solid #ced7e1;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+.k-textbox[disabled] {
+  background: #f6f8fb;
+  color: #5f6b7a;
+}
+
+.switch-shell {
+  display: inline-flex;
+  align-items: center;
+}
+
+.k-widget.k-switch {
+  display: inline-flex;
+  width: 116px;
+}
+
+.k-switch-container {
+  position: relative;
+  width: 116px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #d5dde6;
+  background: #eef2f6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  cursor: pointer;
+  outline: none;
+}
+
+.k-switch-container:focus {
+  box-shadow: 0 0 0 3px rgba(11, 127, 171, 0.2);
+}
+
+.k-switch-label-on,
+.k-switch-label-off {
+  z-index: 1;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.k-switch-label-on {
+  color: #26814c;
+}
+
+.k-switch-label-off {
+  color: #8b96a3;
+}
+
+.k-switch-handle {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+  transition: left 0.18s ease;
+}
+
+.k-switch-on .k-switch-container {
+  background: #dff6e8;
+  border-color: #b7e1c7;
+}
+
+.k-switch-on .k-switch-handle {
+  left: 93px;
+}
+
+fieldset {
+  margin: 0 0 14px;
+  padding: 10px 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+legend {
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.measurement-head,
+.form-row {
+  display: grid;
+  grid-template-columns: 3fr 2fr 2fr 2fr 2.2fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.subtable-title {
+  margin: 10px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.type-panel[hidden] {
+  display: none !important;
+}
+
+.measurement-head {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.measurement-head div:first-child {
+  color: transparent;
+}
+
+.form-row {
+  margin-bottom: 6px;
+}
+
+.metric-label {
+  padding-top: 6px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-size: 12px;
+}
+
+.combobox-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.k-widget.k-combobox {
+  display: block;
+  width: 100%;
+}
+
+.k-dropdown-wrap {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  border: 1px solid #ced7e1;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.k-searchbar {
+  flex: 1;
+}
+
+.k-select {
+  width: 32px;
+  display: grid;
+  place-items: center;
+  border-left: 1px solid #e5ebf2;
+  color: #7b8794;
+}
+
+.debug-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.debug-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: #f8fbff;
+  border: 1px solid #d9e7f5;
+}
+
+.debug-box h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.debug-box p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.debug-box pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 250px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #dfe8f1;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+}
+
+.event-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.event-log li {
+  background: #fff;
+  border: 1px solid #dfe8f1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.modal-footer {
+  padding-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.save-btn {
+  color: #fff;
+  background: linear-gradient(135deg, #5a8cff 0%, #2d5fff 100%);
+}
+
+.cancel-btn {
+  background: #fff;
+  color: var(--danger);
+  border: 1px solid #f1c5c5;
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .form-grid,
+  .combobox-wrap,
+  .debug-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .measurement-head,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .measurement-head {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="logo">DSİ Laboratuvarları</div>
+    <div class="user-box">
+      <strong>Umut BULCA</strong>
+      <div>Zemin Laboratuvarı Mühendisliği Servisi</div>
+      <div>2. Bölge Müdürlüğü</div>
+    </div>
+    <div class="menu-title">Kalibrasyon İşlemleri</div>
+    <a class="menu-link" href="#">Kalibrasyon Talep Oluştur</a>
+    <a class="menu-link active" href="#">Sertifika Ekle/Değerlendir</a>
+    <a class="menu-link" href="#">Kalibrasyon Bilgileri</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1>Sertifika Ekle/Değerlendir</h1>
+        <p>Angular + Kendo benzeri gerçekçi modal test ekranı</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input id="txtSertifikaAra" class="search" type="text" placeholder="Sertifika veya cihaz ara">
+      <button id="openModalBtn" class="btn primary" type="button">Yeni Kayıt</button>
+      <button class="btn secondary" type="button">Listeyi Yenile</button>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Cihaza Ait Kalibrasyon Bilgileri</div>
+        <span class="chip">Değerlendirme Bekliyor</span>
+      </div>
+      <div class="table-wrap">
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th>Sertifika No</th>
+              <th>Tipi</th>
+              <th>Durum</th>
+              <th>Tarih</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="listCertNo">0051K-0326-00237</td>
+              <td>TS ISO 3310-1</td>
+              <td>Aktif (Uygun)</td>
+              <td>31.03.2026</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="test-note">
+          Bu sayfa, dışarı aktarılan gerçek DOM yapısına benzeyecek şekilde düzenlendi. "Yeni Kayıt" ile modal açılır.
+          Alan kimlikleri gerçek sayfadaki adlara yakındır ve alttaki izleme kutuları yalnızca <code>input/change</code> olayı gelirse güncellenir.
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modalBackdrop" class="backdrop"></div>
+
+<div id="sertifikaModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-head">
+    <h2 id="modalTitle" class="modal-title">F 0 16 00 60.3 Elek Kalibrasyon Sertifikası Değerlendirme Formu</h2>
+    <button id="closeModalBtn" class="close-btn" type="button" aria-label="Kapat">×</button>
+  </div>
+
+  <div class="modal-body">
+    <div class="section-title">Sertifika Değerlendirme</div>
+
+    <div class="form-grid">
+      <label class="k-form-field">
+        <span>Sertifika Numarası</span>
+        <input id="txtsertifikano" class="k-textbox ng-untouched ng-pristine" type="text" value="0051K-0326-00237" disabled>
+      </label>
+      <label class="k-form-field">
+        <span>Kalibrasyon Tarihi</span>
+        <input id="txtkalibrasyontarihi" class="k-textbox ng-untouched ng-pristine ng-valid" type="text" value="31.03.2026" disabled>
+      </label>
+      <label class="k-form-field">
+        <span>Cihazın Mevcut Uygunluk Durumu</span>
+        <input id="txtkullanimdurumu" class="k-textbox ng-untouched ng-pristine ng-valid" type="text" value="Aktif (Uygun)" disabled>
+      </label>
+      <label class="k-form-field">
+        <span>Kalibrasyon Uygunluk Kriteri</span>
+        <textarea id="txtuygunlukdegkriteri" class="ng-untouched ng-pristine ng-valid" disabled>ISO 3310-1 Standardı , (T 0 16 07 22 Talimatı)</textarea>
+      </label>
+      <label class="k-form-field">
+        <span>Tipi</span>
+        <select id="txttipi" class="k-textbox ng-untouched ng-pristine ng-valid">
+          <option value="TS ISO 3310-1">TS ISO 3310-1</option>
+          <option value="TS ISO 3310-2">TS ISO 3310-2</option>
+          <option value="TS EN 933-3">TS EN 933-3</option>
+        </select>
+      </label>
+      <label class="k-form-field">
+        <span>Sertifikada belirtilen ölçüm sayısı standarda uygun mu?</span>
+        <span class="switch-shell">
+          <kendo-switch id="swtolcum" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+            <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+              <span class="k-switch-label-on" aria-hidden="true">Evet</span>
+              <span class="k-switch-label-off" aria-hidden="true">Hayır</span>
+              <span class="k-switch-handle"></span>
+            </span>
+          </kendo-switch>
+        </span>
+      </label>
+    </div>
+
+    <div class="type-panel" data-cert-type="TS ISO 3310-1">
+      <fieldset id="telorgulu3310">
+        <legend>1- TS ISO 3310-1 Standardına Göre Ölçüm Sonuçlarının Değerlendirilmesi (Tel Örgülü Elekler)</legend>
+        <div class="measurement-head">
+          <div>Ölçüm</div>
+          <div>Ölçüm Değeri</div>
+          <div>Ölçüm Belirsizliği</div>
+          <div>Tolerans Değer</div>
+          <div>Sonuç</div>
+        </div>
+
+        <div class="subtable-title">1. Tablo</div>
+        <div class="form-row">
+          <div class="metric-label">Maksimum göz açıklığı</div>
+          <label class="k-form-field"><input id="txtxmaxgadegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxmaxgabelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxmaxgatolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtxmaxgasonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Ortalama göz açıklığı</div>
+          <label class="k-form-field"><input id="txtxortgadegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxortgabelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxortgatolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtxortgasonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Ortalama tel çapı</div>
+          <label class="k-form-field"><input id="txtxtelcapidegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxtelcapibelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxtelcapitolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtxtelcapisonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">İlgili güvenirlik katsayısı için standart sapma</div>
+          <label class="k-form-field"><input id="txtxsapmadegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxsapmabelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxsapmatolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtxsapmasonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+
+        <div class="subtable-title">2. Tablo</div>
+        <div class="form-row">
+          <div class="metric-label">Maksimum göz açıklığı</div>
+          <label class="k-form-field"><input id="txtymaxgadegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtymaxgabelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtymaxgatolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtymaxgasonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Ortalama göz açıklığı</div>
+          <label class="k-form-field"><input id="txtyortgadegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtyortgabelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtyortgatolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtyortgasonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Ortalama tel çapı</div>
+          <label class="k-form-field"><input id="txtytelcapidegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtytelcapibelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtytelcapitolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtytelcapisonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">İlgili güvenirlik katsayısı için standart sapma</div>
+          <label class="k-form-field"><input id="txtysapmadegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtysapmabelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtysapmatolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtysapmasonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="combobox-wrap">
+        <label class="k-form-field">
+          <span>Eleğin kullanım durumu için değerlendirilmesi</span>
+          <kendo-combobox id="cbxteldegerlendirme" class="k-widget k-combobox k-header k-combobox-clearable ng-untouched ng-pristine ng-valid" dir="ltr">
+            <span class="k-dropdown-wrap k-state-default">
+              <span class="k-searchbar"><input class="k-input" type="text" placeholder="Seçiniz..."></span>
+              <span class="k-select">▼</span>
+            </span>
+          </kendo-combobox>
+        </label>
+      </div>
+    </div>
+
+    <div class="type-panel" data-cert-type="TS ISO 3310-2" hidden>
+      <fieldset id="metalPlakali33102">
+        <legend>2- TS ISO 3310-2 Standardına Göre Ölçüm Sonuçlarının Değerlendirilmesi (Metal Plakalı Elekler)</legend>
+        <div class="measurement-head">
+          <div>Ölçüm</div>
+          <div>Ölçüm Değeri</div>
+          <div>Ölçüm Belirsizliği</div>
+          <div>Tolerans Değer</div>
+          <div>Sonuç</div>
+        </div>
+
+        <div class="subtable-title">1. Tablo</div>
+        <div class="form-row">
+          <div class="metric-label">Maksimum göz açıklığı, w</div>
+          <label class="k-form-field"><input id="txtxmaxwdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxmaxwbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxmaxwtolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtxmaxwsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Minimum göz açıklığı, w</div>
+          <label class="k-form-field"><input id="txtxminwdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxminwbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxminwtolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtxminwsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Maksimum delik adımı, p</div>
+          <label class="k-form-field"><input id="txtxmaxpdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxmaxpbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxmaxptolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtxmaxpsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Minimum delik adımı, p</div>
+          <label class="k-form-field"><input id="txtxminpdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxminpbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtxminptolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtxminpsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+
+        <div class="subtable-title">2. Tablo</div>
+        <div class="form-row">
+          <div class="metric-label">Maksimum göz açıklığı, w</div>
+          <label class="k-form-field"><input id="txtymaxwdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtymaxwbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtymaxwtolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtymaxwsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Minimum göz açıklığı, w</div>
+          <label class="k-form-field"><input id="txtyminwdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtyminwbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtyminwtolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtyminwsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Maksimum delik adımı, p</div>
+          <label class="k-form-field"><input id="txtymaxpdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtymaxpbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtymaxptolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtymaxpsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Minimum delik adımı, p</div>
+          <label class="k-form-field"><input id="txtyminpdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtyminpbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtyminptolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtyminpsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Plaka kalınlığı, e</div>
+          <label class="k-form-field"><input id="txtedegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtebelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtetolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtesonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="combobox-wrap">
+        <label class="k-form-field">
+          <span>Eleğin kullanım durumu için değerlendirilmesi</span>
+          <kendo-combobox id="cbxmetaldegerlendirme" class="k-widget k-combobox k-header k-combobox-clearable ng-untouched ng-pristine ng-valid" dir="ltr">
+            <span class="k-dropdown-wrap k-state-default">
+              <span class="k-searchbar"><input class="k-input" type="text" placeholder="Seçiniz..."></span>
+              <span class="k-select">▼</span>
+            </span>
+          </kendo-combobox>
+        </label>
+        <div class="debug-box">
+          <h3>3310-2 düzeni</h3>
+          <p>Bu görünümde ikinci tabloda ek bir <code>Plaka kalınlığı, e</code> satırı vardır. Eklenti önce tip seçimini yapıp sonra bu alan grubunu doldurmalıdır.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-panel" data-cert-type="TS EN 933-3" hidden>
+      <fieldset id="cubukelek9333">
+        <legend>3- TS EN 933-3 Standardına Göre Ölçüm Sonuçlarının Değerlendirilmesi (Çubuk Elekler)</legend>
+        <div class="measurement-head">
+          <div>Ölçüm</div>
+          <div>Ölçüm Değeri</div>
+          <div>Ölçüm Belirsizliği</div>
+          <div>Tolerans Değer</div>
+          <div>Sonuç</div>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Maksimum çubuklararası açıklık değeri</div>
+          <label class="k-form-field"><input id="txtmaxaciklikdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtmaxaciklikbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtmaxacikliktolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtmaxacikliksonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Minimum çubuklararası açıklık değeri</div>
+          <label class="k-form-field"><input id="txtminaciklikdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtminaciklikbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtminacikliktolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtminacikliksonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="metric-label">Çubuk çapı</div>
+          <label class="k-form-field"><input id="txtcapdegeri" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtcapbelirsizligi" class="k-textbox ng-untouched ng-pristine ng-valid" type="number"></label>
+          <label class="k-form-field"><input id="txtcaptolerans" class="k-textbox ng-untouched ng-pristine ng-valid" type="text"></label>
+          <label class="k-form-field">
+            <kendo-switch id="swtcapsonuc" class="k-widget k-switch k-switch-off ng-untouched ng-pristine ng-valid" style="width:150px">
+              <span class="k-switch-container" role="switch" tabindex="0" aria-checked="false">
+                <span class="k-switch-label-on" aria-hidden="true">Uygun</span>
+                <span class="k-switch-label-off" aria-hidden="true">Uygun Değil</span>
+                <span class="k-switch-handle"></span>
+              </span>
+            </kendo-switch>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="combobox-wrap">
+        <label class="k-form-field">
+          <span>Eleğin kullanım durumu için değerlendirilmesi</span>
+          <kendo-combobox id="cbxcubukdegerlendirme" class="k-widget k-combobox k-header k-combobox-clearable ng-untouched ng-pristine ng-valid" dir="ltr">
+            <span class="k-dropdown-wrap k-state-default">
+              <span class="k-searchbar"><input class="k-input" type="text" placeholder="Seçiniz..."></span>
+              <span class="k-select">▼</span>
+            </span>
+          </kendo-combobox>
+        </label>
+        <div class="debug-box">
+          <h3>933-3 düzeni</h3>
+          <p>Bu tip şu an test sayfasında görünüm olarak hazır. İleride 933-3 parser eklendiğinde aynı yapıda doldurulabilir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn save-btn" type="button">Kaydet</button>
+      <button id="cancelModalBtn" class="btn cancel-btn" type="button">Vazgeç</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const openModalBtn = document.getElementById('openModalBtn');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const cancelModalBtn = document.getElementById('cancelModalBtn');
+const modal = document.getElementById('sertifikaModal');
+const backdrop = document.getElementById('modalBackdrop');
+const searchCertInput = document.getElementById('txtSertifikaAra');
+const certNoInput = document.getElementById('txtsertifikano');
+const typeSelect = document.getElementById('txttipi');
+const criteriaInput = document.getElementById('txtuygunlukdegkriteri');
+const listCertNo = document.getElementById('listCertNo');
+const modelPreview = document.getElementById('modelPreview');
+const eventLog = document.getElementById('eventLog');
+const typePanels = Array.from(document.querySelectorAll('.type-panel'));
+const formModel = {};
+const recentEvents = [];
+const criteriaByType = {
+  'TS ISO 3310-1': 'ISO 3310-1 Standardı , (T 0 16 07 22 Talimatı)',
+  'TS ISO 3310-2': 'ISO 3310-2 Standardı , (T 0 16 07 22 Talimatı)',
+  'TS EN 933-3': 'TS EN 933-3 Standardı , (T 0 16 07 22 Talimatı)'
+};
+const defaultType = 'TS ISO 3310-1';
+const firstFieldByType = {
+  'TS ISO 3310-1': 'txtxmaxgadegeri',
+  'TS ISO 3310-2': 'txtxmaxwdegeri',
+  'TS EN 933-3': 'txtmaxaciklikdegeri'
+};
+
+function normalizeCertificateInput(value) {
+  return String(value || '')
+    .toUpperCase()
+    .replace(/[^0-9A-Z-]/g, '')
+    .trim();
+}
+
+function syncCertificateFromSearch() {
+  const searched = normalizeCertificateInput(searchCertInput.value);
+  const fallback = '0051K-0326-00237';
+  const activeCert = searched || fallback;
+  certNoInput.value = activeCert;
+  certNoInput.setAttribute('value', activeCert);
+  listCertNo.textContent = activeCert;
+}
+
+function applyTypeLayout(type, focusField = false) {
+  const activeType = type || typeSelect.value || defaultType;
+  typeSelect.value = activeType;
+  criteriaInput.value = criteriaByType[activeType] || criteriaByType['TS ISO 3310-1'];
+  criteriaInput.textContent = criteriaInput.value;
+
+  typePanels.forEach((panel) => {
+    panel.hidden = panel.dataset.certType !== activeType;
+  });
+
+  if (focusField) {
+    const firstField = document.getElementById(firstFieldByType[activeType]);
+    if (firstField) firstField.focus();
+  }
+}
+
+function resetMockForm() {
+  modal.querySelectorAll('input:not([disabled]), textarea:not([disabled]), select:not([disabled])').forEach((el) => {
+    if (el === typeSelect) {
+      el.value = defaultType;
+      return;
+    }
+    const inputType = (el.getAttribute('type') || '').toLowerCase();
+    if (inputType === 'checkbox' || inputType === 'radio') {
+      el.checked = false;
+      return;
+    }
+    el.value = '';
+    el.removeAttribute('value');
+  });
+
+  modal.querySelectorAll('.k-switch').forEach((wrapper) => {
+    const container = wrapper.querySelector('.k-switch-container');
+    wrapper.classList.remove('k-switch-on');
+    wrapper.classList.add('k-switch-off');
+    if (container) container.setAttribute('aria-checked', 'false');
+  });
+
+  modal.querySelectorAll('#certfill-page-status').forEach((el) => el.remove());
+  delete modal.dataset.certfillAppliedKey;
+  delete modal.dataset.certfillBusy;
+  const previewEl = document.getElementById('certfill-certificate-preview');
+  if (previewEl) previewEl.classList.remove('visible');
+  applyTypeLayout(defaultType, false);
+}
+
+function setModal(open) {
+  modal.classList.toggle('show', open);
+  backdrop.classList.toggle('show', open);
+  document.body.classList.toggle('modal-open', open);
+  if (open) {
+    resetMockForm();
+    syncCertificateFromSearch();
+    applyTypeLayout(typeSelect.value || defaultType, true);
+  }
+}
+
+function pushEvent(message) {
+  if (!eventLog) return;
+  recentEvents.unshift(message);
+  recentEvents.splice(5);
+  eventLog.innerHTML = recentEvents.map((item) => `<li>${item}</li>`).join('');
+}
+
+function renderModel() {
+  if (!modelPreview) return;
+  const ordered = Object.keys(formModel)
+    .sort()
+    .reduce((acc, key) => {
+      acc[key] = formModel[key];
+      return acc;
+    }, {});
+  modelPreview.textContent = Object.keys(ordered).length
+    ? JSON.stringify(ordered, null, 2)
+    : 'Henüz olay alınmadı.';
+}
+
+function bindValueTracking(el) {
+  const update = (eventName) => {
+    formModel[el.id || el.name || 'alan'] = el.value;
+    pushEvent(`${eventName}: ${el.id || el.name || 'alan'} = ${el.value}`);
+    renderModel();
+  };
+  el.addEventListener('input', () => update('input'));
+  el.addEventListener('change', () => update('change'));
+}
+
+function setSwitchState(wrapper, checked, reason) {
+  const container = wrapper.querySelector('.k-switch-container');
+  wrapper.classList.toggle('k-switch-on', checked);
+  wrapper.classList.toggle('k-switch-off', !checked);
+  container.setAttribute('aria-checked', String(checked));
+  formModel[wrapper.id || 'switch'] = checked ? 'Uygun' : 'Uygun Değil';
+  pushEvent(`${reason}: ${wrapper.id || 'switch'} = ${checked ? 'Uygun' : 'Uygun Değil'}`);
+  renderModel();
+}
+
+function bindSwitch(wrapper) {
+  const container = wrapper.querySelector('.k-switch-container');
+  const toggle = (reason) => {
+    const next = container.getAttribute('aria-checked') !== 'true';
+    setSwitchState(wrapper, next, reason);
+    container.dispatchEvent(new Event('input', { bubbles: true }));
+    container.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  container.addEventListener('click', () => toggle('click'));
+  container.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggle(`keydown:${event.key === ' ' ? 'Space' : event.key}`);
+    }
+  });
+}
+
+openModalBtn.addEventListener('click', () => setModal(true));
+closeModalBtn.addEventListener('click', () => setModal(false));
+cancelModalBtn.addEventListener('click', () => setModal(false));
+backdrop.addEventListener('click', () => setModal(false));
+searchCertInput.addEventListener('change', syncCertificateFromSearch);
+typeSelect.addEventListener('change', () => applyTypeLayout(typeSelect.value, true));
+
+document.querySelectorAll('input:not([disabled]), textarea:not([disabled]), select:not([disabled])').forEach(bindValueTracking);
+document.querySelectorAll('.k-switch').forEach(bindSwitch);
+syncCertificateFromSearch();
+applyTypeLayout(typeSelect.value);
+</script>
+</body>
+</html>

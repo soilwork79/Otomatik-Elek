@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Otomatik Elek Sertifika Formu Kontrol ve Giriş Eklentisi</title>
+<style>
+body{font-family:Arial,sans-serif;width:390px;margin:0;padding:16px;color:#222;background:#fafafa}
+h1{font-size:18px;margin:0 0 14px;line-height:1.25}
+button,input{font-size:14px}
+.small{font-size:14px;color:#666;line-height:1.45}
+.row{margin:10px 0}
+.ok{color:#1857a4;font-weight:bold}
+.err{color:#b00020;font-weight:bold}
+.warn{color:#9a6700;font-weight:bold}
+.hidden{display:none}
+.file-input{display:none}
+.file-button{display:block;width:100%;box-sizing:border-box;padding:14px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#cf2027,#e54343);color:#fff;font-weight:700;text-align:center;cursor:pointer;box-shadow:0 12px 28px rgba(207,32,39,.22);transition:transform .15s ease, box-shadow .15s ease}
+.file-button:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(207,32,39,.28)}
+.file-button:active{transform:translateY(0)}
+.helper{margin-top:8px;font-size:14px;color:#666}
+.helper.success{color:#44a35f;font-weight:700}
+.helper-icon{display:none;margin-right:6px}
+.helper.success .helper-icon{display:inline}
+#status{margin-top:14px}
+</style>
+</head>
+<body>
+<h1>Otomatik Elek Sertifika Formu Kontrol ve Giriş Eklentisi</h1>
+
+<div class="row">
+  <button id="selectFileBtn" type="button" class="file-button">Sertifikaları Yükle</button>
+  <div id="helperText" class="helper">Bütün sertifikaların olduğu klasörü seçin</div>
+  <input id="pdfFile" class="file-input" type="file" webkitdirectory directory multiple accept=".pdf,.doc,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword">
+</div>
+<div id="status" class="small">Hazır değil. Otomatik doldurma için önce sertifika klasörünü seçin.</div>
+
+<div id="valuesSection" class="hidden"></div>
+<div id="copySection" class="hidden"></div>
+<pre id="valuesBox" class="hidden">-</pre>
+<textarea id="copyBox" class="hidden"></textarea>
+
+<script src="mammoth.browser.min.js"></script>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

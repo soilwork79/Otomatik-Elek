@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Otomatik Elek Sertifika Formu Kontrol ve Giriş Eklentisi",
+  "version": "1.0.4",
+  "description": "PDF yükleyip DSİ sertifika değerlerini çıkarır, sertifika numarasını doğrular, iki tabloyu doldurur ve sonuçları UYGUN yapmayı dener.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://dsilab.dsi.gov.tr/*",
+    "http://dsilab.dsi.gov.tr/*",
+    "https://www.dsilab.dsi.gov.tr/*",
+    "http://www.dsilab.dsi.gov.tr/*",
+    "file:///*",
+    "http://localhost/*",
+    "https://localhost/*",
+    "http://127.0.0.1/*",
+    "https://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Otomatik Elek Sertifika Formu Kontrol ve Giriş Eklentisi",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "preview.html",
+        "preview.js"
+      ],
+      "matches": [
+        "https://dsilab.dsi.gov.tr/*",
+        "http://dsilab.dsi.gov.tr/*",
+        "https://www.dsilab.dsi.gov.tr/*",
+        "http://www.dsilab.dsi.gov.tr/*",
+        "file:///*",
+        "http://localhost/*",
+        "https://localhost/*",
+        "http://127.0.0.1/*",
+        "https://127.0.0.1/*"
+      ]
+    }
+  ]
+}
